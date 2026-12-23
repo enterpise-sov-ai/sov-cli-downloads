@@ -1,0 +1,33 @@
+{
+  "version": "v1.0.0",
+  "assets": {
+    "sov-cli-darwin-amd64": {
+      "size": 8211104,
+      "sha256": "ae29a0849f058ff55793bccd9176cb35d4d16cf1e5614e2ca8e064ecc3d49445"
+    },
+    "sov-cli-darwin-arm64": {
+      "size": 7622674,
+      "sha256": "5af20c8e4cbe4542e874f1b7de7299fb399a75ee645054490ad6312cfc1899cd"
+    },
+    "sov-cli-linux-amd64": {
+      "size": 8388768,
+      "sha256": "1d4c7d62367c80818306ec59cc1a69f97d19445b0ee2bc29fd78c5692aebfe03"
+    },
+    "sov-cli-linux-arm64": {
+      "size": 7733408,
+      "sha256": "d9fab19a1e933a01e255272ed333246bc107dc811df0bb93c86feb0742c86a05"
+    },
+    "sov-cli-windows-amd64.exe": {
+      "size": 8408576,
+      "sha256": "72a0db0dee8f6d90dd28d1f26c07679754806f2655fc4b055ef097cf1da0210d"
+    },
+    "sov-cli-windows-arm64.exe": {
+      "size": 7640576,
+      "sha256": "b770be76b173d75740778424a3ff0ff93ae6a1ddae7e7af118d8d187cb663a12"
+    },
+    "sovereign-node-skill.zip": {
+      "size": 2266,
+      "sha256": "2d674b468bf684810495b678d857dca717b1e75f7bb62ea7f2f10df8869811a3"
+    }
+  }
+}
