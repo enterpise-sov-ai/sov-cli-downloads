@@ -13,15 +13,20 @@ header,footer { display: flex; flex-wrap: wrap; gap: 12px; justify-content: spac
 header { border-bottom: 1px solid #cfdee2; padding-bottom: 22px }
 header strong { letter-spacing: .04em }
 a { color: #006d64; text-underline-offset: 4px }
-section { margin: 10vh 0 6vh }
+section { margin: 4vh 0 28px }
+.guide { background: #e3f4ef; border-color: #b7ded5; margin-bottom: 20px }
+.guide p { margin: 6px 0 16px }
+#prompt { background: white; padding: 16px; border-radius: 8px; overflow-wrap: anywhere; color: #152d40 }
+button { font: inherit; border: none; cursor: pointer }
+#feedback { display: inline-block; color: #005a51; margin: 0 10px; font-size: 14px }
 h1 { font: 700 clamp(54px,11vw,92px)/1.1 ui-monospace,monospace; letter-spacing: -.06em; margin: 22px 0 }
 h1 span { color: #00776b }
 p,footer { color: #465d6a }
 small { color: #07675d; background: #def2eb; padding: 6px 12px; border-radius: 16px }
 aside { padding: 24px; background: white; border: 1px solid #d7e4e7; border-radius: 14px }
 h2 { margin: 0; font-size: 20px }
-aside a { display: inline-block; padding: 10px 18px; border-radius: 7px; background: #006d64; color: white; text-decoration: none }
-aside a:hover { background: #004f48 }
+button,aside a { display: inline-block; padding: 10px 18px; border-radius: 7px; background: #006d64; color: white; text-decoration: none }
+button:hover,aside a:hover { background: #004f48 }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #142e41; color: #f2faff; padding: 15px; border-radius: 8px }
 footer { margin-top: 30px; font-size: 14px }
 </style>
@@ -34,8 +39,14 @@ footer { margin-top: 30px; font-size: 14px }
 <h1><span>&gt;_</span> sov-cli</h1>
 <p>面向 SaaS 开发者的命令行工具与配套开发 Skill，用于连接企业节点、调试智能体和验证应用集成。</p>
 </section>
+<aside class="guide">
+<h2>让 AI 帮你安装</h2>
+<p>复制下面的提示词，粘贴到 Codex、Claude Code 或 Cursor 的对话框中发送即可。</p>
+<p id="prompt">请帮我在本机安装 sov-cli 和配套的开发 Skill。请识别系统，按官网 https://enterpise-sov-ai.github.io/sov-cli-downloads/ 的说明检查脚本并验签安装。已有版本请用 sov-cli update 升级。确保新终端能使用 sov-cli，运行 sov-cli setup 为当前工具安装 Skill，再用 sov-cli version 验证。最后告诉我如何自行在浏览器登录。</p>
+<button type="button" id="copy">复制安装提示词</button><span role="status" id="feedback"></span>
+</aside>
 <aside>
-<h2 id="version">版本与安装</h2>
+<h2 id="version">手动安装</h2>
 <p id="state">请在 GitHub Releases 查看可用版本。下载发行附件时请核对签名与摘要。</p>
 <div id="install" hidden>
 <p>支持 macOS、Linux 和 Windows 的 AMD64 与 ARM64 架构。请先下载并检查安装脚本，再执行安装。</p>
@@ -59,6 +70,18 @@ sov-cli agent list --json</pre>
 <footer>公开下载无需员工凭证。请勿在公开页面提交密钥或企业数据。</footer>
 </main>
 <script>
+document.getElementById('copy').addEventListener('click',async ()=>{
+  const prompt=document.getElementById('prompt')
+  const feedback=document.getElementById('feedback')
+  try {
+    await navigator.clipboard.writeText(prompt.textContent)
+    feedback.textContent='已复制，去 AI 编码工具中粘贴吧'
+  } catch {
+    const selection=window.getSelection()
+    selection.selectAllChildren(prompt)
+    feedback.textContent='已选中提示词，请手动复制'
+  }
+})
 fetch('./latest.json',{cache:'no-cache'}).then(async response=>{
   if(response.status===404){
     document.getElementById('state').textContent='当前暂无稳定版安装入口，请查看发行记录。'
@@ -67,7 +90,7 @@ fetch('./latest.json',{cache:'no-cache'}).then(async response=>{
   if(!response.ok)return
   const {version}=await response.json()
   if(!/^v[0-9]+\.[0-9]+\.[0-9]+$/.test(version))return
-  document.getElementById('version').textContent='安装 sov-cli '+version
+  document.getElementById('version').textContent='手动安装 sov-cli '+version
   document.getElementById('install').hidden=false
 }).catch(()=>{})
 </script>
