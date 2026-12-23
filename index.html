@@ -37,7 +37,7 @@ footer { margin-top: 30px; font-size: 14px }
 <section>
 <small>开发者工具 · 下载中心</small>
 <h1><span>&gt;_</span> sov-cli</h1>
-<p>面向 SaaS 开发者的命令行工具与配套开发 Skill，用于连接企业节点、调试智能体和验证应用集成。</p>
+<p>面向 SaaS 开发者的命令行工具与配套开发 Skill，用于接入企业服务、调用模型中转站和调试企业节点智能体。</p>
 </section>
 <aside class="guide">
 <h2>让 AI 帮你安装</h2>
@@ -62,7 +62,9 @@ export PATH="$HOME/.local/bin:$PATH"</pre>
 sov-cli whoami
 sov-cli setup
 sov-cli doctor
-sov-cli agent list --json</pre>
+sov-cli docs enterprise
+sov-cli relay models --json
+sov-cli node agent list --json</pre>
 <p>请确认企业服务已部署 CLI 授权页及接口，再通过企业服务页面登录，核对所属企业。执行 sov-cli update 更新 CLI 和已安装的官方开发 Skill。</p>
 </div>
 <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases">查看 GitHub Releases ↗</a>
