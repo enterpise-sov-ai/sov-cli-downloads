@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-version='v1.0.1'
+version='v1.0.2'
 base="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/download/$version"
 case "$(uname -s)" in Linux) os=linux;; Darwin) os=darwin;; *) echo "暂不支持该系统" >&2; exit 1;; esac
 case "$(uname -m)" in x86_64|amd64) arch=amd64;; arm64|aarch64) arch=arm64;; *) echo "暂不支持该架构" >&2; exit 1;; esac
@@ -28,10 +28,10 @@ for part in "$name" "$name.sig"; do
 done
 openssl dgst -sha256 -verify "$tmp/public.pem" -signature "$tmp/$name.sig" "$tmp/$name"
 case "$name" in
-  sov-cli-darwin-amd64) expected='B/MgsbP1Gq4EsShp6ORES2e9iqmaWqkC9FVrua9AJ98=';;
-  sov-cli-darwin-arm64) expected='4gChKJ3zGr3zmaAsBe3+4HTsmNhjxZMCQN6lhdjby9c=';;
-  sov-cli-linux-amd64) expected='3e4MouIx8ar2c8xlRpwZp9w9XklzC6fe1L3wIZdKwA8=';;
-  sov-cli-linux-arm64) expected='CHUkhhFf4MxXC60d4Edcj9U6Xg9uXWUVuyOQlQIN7h4=';;
+  sov-cli-darwin-amd64) expected='iUZo6ofenz2XP938XrjF32kDRfhC+QklPXUtys0jsLc=';;
+  sov-cli-darwin-arm64) expected='iMVXnm/CnyZUFJ4ftvo61zSCbmf2UtRywyK0NbuVEFI=';;
+  sov-cli-linux-amd64) expected='LEYYN4onUmMpwxxqlt8QBYRQafcfJefQpVnuirrYHeA=';;
+  sov-cli-linux-arm64) expected='RaWsz/gQ1o+pFp9UonzQdRPYSxBewrdh6kaZvTHTqXU=';;
 esac
 actual=$(openssl dgst -sha256 -binary "$tmp/$name" | openssl base64 -A)
 [[ "$actual" == "$expected" ]] || { echo "摘要校验失败" >&2; exit 1; }
