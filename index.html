@@ -41,8 +41,8 @@ footer { margin-top: 30px; font-size: 14px }
 </section>
 <aside class="guide">
 <h2>让 AI 帮你安装</h2>
-<p>复制下面的提示词，粘贴到 Codex、Claude Code 或 Cursor 的对话框中发送即可。</p>
-<p id="prompt">请帮我在本机安装 sov-cli 和配套的开发 Skill。请识别系统，按官网 https://enterpise-sov-ai.github.io/sov-cli-downloads/ 的说明检查脚本并验签安装。已有版本请用 sov-cli update 升级。确保新终端能使用 sov-cli，运行 sov-cli setup 为当前工具安装 Skill，再用 sov-cli version 验证。最后告诉我如何自行在浏览器登录。</p>
+<p>复制下面的提示词，粘贴到 TRAE、通义灵码、腾讯 WorkBuddy Code、Qoder、Kimi Code CLI、Codex、Claude Code 或 Cursor 中。请选择能执行本机终端命令的模式。</p>
+<p id="prompt">请帮我在本机安装 sov-cli 和配套的开发 Skill。请识别系统，按官网 https://enterpise-sov-ai.github.io/sov-cli-downloads/ 的说明检查脚本并验签安装。已有版本请用 sov-cli update 升级。确保新终端能使用 sov-cli，请为当前工具安装 Skill。支持 sov-cli setup 时指定当前工具安装，否则请按当前工具的官方说明，从同版本 GitHub Release 下载并验签 sovereign-managed-agents-skill.zip 后安装。若工具不支持 Skill，请仅安装 CLI 并告知我。用 sov-cli version 验证。最后告诉我如何自行在浏览器登录。</p>
 <button type="button" id="copy">复制安装提示词</button><span role="status" id="feedback"></span>
 </aside>
 <aside>
@@ -60,12 +60,17 @@ export PATH="$HOME/.local/bin:$PATH"</pre>
 <h3>首次使用</h3>
 <pre>sov-cli login
 sov-cli whoami
-sov-cli setup
 sov-cli doctor
 sov-cli docs enterprise
 sov-cli relay models --json
 sov-cli node agent list --json</pre>
-<p>请确认企业服务已部署 CLI 授权页及接口，再通过企业服务页面登录，核对所属企业。执行 sov-cli update 更新 CLI 和已安装的官方开发 Skill。</p>
+<p>使用 sov-cli v1.2.0 或更高版本查看已有任务。将 RUN_ID 和 SESSION_ID 替换为实际编号。等待超时后可继续查看，下载不会覆盖已有文件。</p>
+<pre><code>sov-cli node run watch RUN_ID --wait-timeout 10m
+sov-cli node run timeline RUN_ID --view artifacts
+sov-cli node session timeline SESSION_ID
+sov-cli node artifact download-all RUN_ID -o ./reports</code></pre>
+<p>Codex、Claude Code 和 Cursor 用户可执行 <code>sov-cli setup</code> 自动安装 Skill。其他工具请按各自的说明安装同版本的 <code>sovereign-managed-agents-skill.zip</code>。</p>
+<p>请确认企业服务已部署 CLI 授权页及接口，再通过企业服务页面登录。看到“登录成功”后核对员工与所属企业，关闭浏览器页面，回到终端执行 sov-cli whoami。执行 sov-cli update 更新 CLI 和已安装的官方开发 Skill。</p>
 </div>
 <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases">查看 GitHub Releases ↗</a>
 </aside>
