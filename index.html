@@ -64,6 +64,12 @@ sov-cli doctor
 sov-cli docs enterprise
 sov-cli relay models --json
 sov-cli node agent list --json</pre>
+<h3>v1.3.0 新增语音和搜索</h3>
+<p>通过中转站直接调用，可能产生费用。请先核对模型和音色权限，按需选择单条命令执行。</p>
+<pre><code>sov-cli relay speech --text "欢迎使用" --voice longanhuan_v3.1 -o welcome.wav
+sov-cli relay transcribe --file welcome.wav -o welcome.txt
+sov-cli relay search "杭州天气" --count 3</code></pre>
+<p>升级提醒：创建智能体默认使用 default-chat 并允许按需执行沙箱代码。禁止执行代码时请加 <code>--sandbox=false</code>。已有智能体保持原设置。</p>
 <p>使用 sov-cli v1.2.0 或更高版本查看已有任务。将 RUN_ID 和 SESSION_ID 替换为实际编号。等待超时后可继续查看，下载不会覆盖已有文件。</p>
 <pre><code>sov-cli node run watch RUN_ID --wait-timeout 10m
 sov-cli node run timeline RUN_ID --view artifacts
