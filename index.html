@@ -64,6 +64,11 @@ sov-cli doctor
 sov-cli docs enterprise
 sov-cli relay models --json
 sov-cli node agent list --json</pre>
+<h3>v1.4.0 新增智能体管理、会话历史和音色目录</h3>
+<p>智能体管理和会话历史需要 Node v0.5.0。音色查询取决于所连接的中转站。请替换示例中的资源编号。</p>
+<pre><code>sov-cli node agent get AGENT_ID --json
+sov-cli node session messages SESSION_ID --limit 20 --json
+sov-cli relay voices --model default-tts --json</code></pre>
 <h3>v1.3.0 新增语音和搜索</h3>
 <p>通过中转站直接调用，可能产生费用。请先核对模型和音色权限，按需选择单条命令执行。</p>
 <pre><code>sov-cli relay speech --text "欢迎使用" --voice longanhuan_v3.1 -o welcome.wav
