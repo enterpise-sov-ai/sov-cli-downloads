@@ -64,6 +64,12 @@ sov-cli doctor
 sov-cli docs enterprise
 sov-cli relay models --json
 sov-cli node agent list --json</pre>
+<h3>v1.5.0 为单次任务选择 MCP 服务</h3>
+<p>配合 Node v0.7.0，你可以沿用企业授权、只使用本次提供的服务，或关闭本次业务 MCP。内置网页读取 Fetch 仍可用。执行 <code>sov-cli update</code> 同步升级 CLI 和已安装的官方 Skill。</p>
+<p>可以直接告诉编码工具“用主权 AI 查看这个任务的时间线，核对指定 MCP 工具是否真的执行成功。结果不明时不要重试。”请同时提供任务编号。</p>
+<pre><code>sov-cli node run create --help
+sov-cli node run timeline RUN_ID --view business</code></pre>
+<p>使用 <code>--mcp-file</code> 指定临时服务时，默认仅加载这些服务。只有确认允许跨服务传递数据时才加 <code>--include-enterprise-mcp</code>。不要把令牌写入聊天或命令行。</p>
 <h3>v1.4.2 直接搜索或委托 Agent 搜索</h3>
 <p>需要查公开资料时，可告诉编码工具“用主权 AI 直接搜索并附上来源链接”。需要智能体处理时，请指定 Agent 或已有会话。开发 Skill 会按要求选择搜索方式，避免重复计费。执行 <code>sov-cli update</code> 同步升级。</p>
 <p>以下示例任选一个。请替换智能体或会话编号，实际检索和模型调用可能产生费用。</p>
