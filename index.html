@@ -64,14 +64,16 @@ sov-cli doctor
 sov-cli docs enterprise
 sov-cli relay models --json
 sov-cli node agent list --json</pre>
+<h3>v1.4.1 改进错误提示</h3>
+<p>节点和中转站请求失败时，CLI 可显示更多格式的错误说明。开发 Skill 同步更新了语音模型能力说明和重试指引。已安装的用户可执行 <code>sov-cli update</code> 升级。</p>
 <h3>v1.4.0 新增智能体管理、会话历史和音色目录</h3>
-<p>智能体管理和会话历史需要 Node v0.5.0。音色查询取决于所连接的中转站。请替换示例中的资源编号。</p>
+<p>Node 自 v0.5.0 起支持智能体管理和会话历史。音色查询取决于所连接的中转站。请替换示例中的资源编号。</p>
 <pre><code>sov-cli node agent get AGENT_ID --json
 sov-cli node session messages SESSION_ID --limit 20 --json
 sov-cli relay voices --model default-tts --json</code></pre>
 <h3>v1.3.0 新增语音和搜索</h3>
 <p>通过中转站直接调用，可能产生费用。请先核对模型和音色权限，按需选择单条命令执行。</p>
-<pre><code>sov-cli relay speech --text "欢迎使用" --voice longanhuan_v3.1 -o welcome.wav
+<pre><code>sov-cli relay speech --text "欢迎使用" -o welcome.wav
 sov-cli relay transcribe --file welcome.wav -o welcome.txt
 sov-cli relay search "杭州天气" --count 3</code></pre>
 <p>升级提醒：创建智能体默认使用 default-chat 并允许按需执行沙箱代码。禁止执行代码时请加 <code>--sandbox=false</code>。已有智能体保持原设置。</p>
