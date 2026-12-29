@@ -1,33 +1,33 @@
 {
-  "version": "v1.5.0",
+  "version": "v1.5.1",
   "assets": {
     "sov-cli-darwin-amd64": {
       "size": 10948896,
-      "sha256": "713b244770c508824187b93e0218820d5555fa24573bee94ac245189374b24db"
+      "sha256": "99b311ad5e0d22871be4b9dfd3a2af93c31ad60c9d242e1b6de5bd218a2822f5"
     },
     "sov-cli-darwin-arm64": {
       "size": 10204338,
-      "sha256": "d242c663a3277b3a91857c9c8eed07fe3851e6ea0da3d6b361af1acca2901cf5"
+      "sha256": "3e5a57b62d5472531c7b8cc8059d10f21c08c4e0b120ed219efb732dfebde28d"
     },
     "sov-cli-linux-amd64": {
       "size": 11124896,
-      "sha256": "271b7f0a0665f2d93341456082a0704956b4247aa47bae1edd2aff14669e557b"
+      "sha256": "4217c605cd8ed4f643a829396040f7443282a13db4aa33324e3e016e9fc9db74"
     },
     "sov-cli-linux-arm64": {
       "size": 10354848,
-      "sha256": "d939c5f505554109eaf518fc7c6494c24d4a2c683465f9a5f9403258cca88979"
+      "sha256": "9545e6062cce72b309e6e738ccd28e94d1ae950e0e1d13e3baa6d14c3765affa"
     },
     "sov-cli-windows-amd64.exe": {
-      "size": 11133952,
-      "sha256": "8f390bfd09ba9296e047937442e883a50774539f1d44965f8f798e808bdbedbb"
+      "size": 11136000,
+      "sha256": "c8fde2438a0bcd070f6ad15b08bebbe6a5ce78f2e5c6b1fa56d51f183c12144c"
     },
     "sov-cli-windows-arm64.exe": {
-      "size": 10157568,
-      "sha256": "ac9e1a4289b5d1db62634afb32ea911e5770af885418a694d293a99bb524efd7"
+      "size": 10158592,
+      "sha256": "5558f5b76c9e15b826db7b609027cb8c577360a08c9a97097e977c982a8c1046"
     },
     "sovereign-managed-agents-skill.zip": {
-      "size": 7009,
-      "sha256": "6ccc436754bf2d9d6aee9e696ef7d509d9bb7458ea5de9e6ee1e87bed1a6983e"
+      "size": 7052,
+      "sha256": "bb7b42ef97b5d93f7d2df2709e98f63e88e1733731597315ae1389dc33bf00b8"
     }
   }
 }
