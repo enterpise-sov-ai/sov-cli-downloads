@@ -64,13 +64,20 @@ sov-cli doctor
 sov-cli docs enterprise
 sov-cli relay models --json
 sov-cli node agent list --json</pre>
+<h3>v1.7.0 音乐生成与定时计划核对</h3>
+<p>新增 <code>relay music</code>，按指定时长生成 MP3 音乐。默认使用 <code>default-music</code>，支持 3 秒至 10 分钟，按请求时长计费。先确认目标服务已开放音乐生成并核对模型权限。下列命令仅升级工具、查看帮助和查询目录，不生成音乐。</p>
+<pre><code>sov-cli update
+sov-cli relay music --help
+sov-cli relay models --json</code></pre>
+<p>编辑、暂停或恢复计划遇到临时错误时，请按提示查询原计划，核对变更是否生效后再决定是否重试。</p>
+<p><a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/tag/v1.7.0">查看升级说明</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/download/v1.7.0/sovereign-managed-agents-skill.zip">下载 v1.7.0 开发 Skill</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/download/v1.7.0/sovereign-managed-agents-skill.zip.sig">下载签名</a></p>
 <h3>v1.6.0 定时计划与任务进度</h3>
 <p>配合 Node v0.9.7 及以上版本，可管理单次和日历计划，查看执行历史与结果。Node v0.9.8 支持进度通报、断线补读，以及在任务标明 <code>partial_delivery=true</code> 时领取部分成果。</p>
 <p><strong>升级前请检查恢复任务的脚本。</strong> <code>node run resume</code> 必须传入 <code>--version</code>，使用员工确认暂停原因时的 <code>last_event_seq</code>。若版本变化，请重新核对并确认。恢复定时计划不受影响。</p>
 <pre><code>sov-cli update
 sov-cli node schedule --help
 sov-cli node run watch --help</code></pre>
-<p><a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/tag/v1.6.0">查看升级说明</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/download/v1.6.0/sovereign-managed-agents-skill.zip">下载 v1.6.0 开发 Skill</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/download/v1.6.0/sovereign-managed-agents-skill.zip.sig">下载签名</a></p>
+<p><a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/tag/v1.6.0">查看 v1.6.0 升级说明</a></p>
 <h3>v1.5.0 为单次任务选择 MCP 服务</h3>
 <p>配合 Node v0.7.0，你可以沿用企业授权、只使用本次提供的服务，或关闭本次业务 MCP。内置网页读取 Fetch 仍可用。执行 <code>sov-cli update</code> 同步升级 CLI 和已安装的官方 Skill。</p>
 <p>可以直接告诉编码工具“用主权 AI 查看这个任务的时间线，核对指定 MCP 工具是否真的执行成功。结果不明时不要重试。”请同时提供任务编号。</p>
