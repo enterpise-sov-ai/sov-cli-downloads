@@ -64,6 +64,13 @@ sov-cli doctor
 sov-cli docs enterprise
 sov-cli relay models --json
 sov-cli node agent list --json</pre>
+<h3>v1.6.0 定时计划与任务进度</h3>
+<p>配合 Node v0.9.7 及以上版本，可管理单次和日历计划，查看执行历史与结果。Node v0.9.8 支持进度通报、断线补读，以及在任务标明 <code>partial_delivery=true</code> 时领取部分成果。</p>
+<p><strong>升级前请检查恢复任务的脚本。</strong> <code>node run resume</code> 必须传入 <code>--version</code>，使用员工确认暂停原因时的 <code>last_event_seq</code>。若版本变化，请重新核对并确认。恢复定时计划不受影响。</p>
+<pre><code>sov-cli update
+sov-cli node schedule --help
+sov-cli node run watch --help</code></pre>
+<p><a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/tag/v1.6.0">查看升级说明</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/download/v1.6.0/sovereign-managed-agents-skill.zip">下载 v1.6.0 开发 Skill</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/download/v1.6.0/sovereign-managed-agents-skill.zip.sig">下载签名</a></p>
 <h3>v1.5.0 为单次任务选择 MCP 服务</h3>
 <p>配合 Node v0.7.0，你可以沿用企业授权、只使用本次提供的服务，或关闭本次业务 MCP。内置网页读取 Fetch 仍可用。执行 <code>sov-cli update</code> 同步升级 CLI 和已安装的官方 Skill。</p>
 <p>可以直接告诉编码工具“用主权 AI 查看这个任务的时间线，核对指定 MCP 工具是否真的执行成功。结果不明时不要重试。”请同时提供任务编号。</p>
@@ -84,8 +91,8 @@ sov-cli node chat --session SESSION_ID "沿用上文主题，调用 web_search �
 sov-cli node session messages SESSION_ID --limit 20 --json
 sov-cli relay voices --model default-tts --json</code></pre>
 <h3>v1.3.0 新增语音和搜索</h3>
-<p>通过中转站直接调用，可能产生费用。请先核对模型和音色权限，按需选择单条命令执行。</p>
-<pre><code>sov-cli relay speech --text "欢迎使用" -o welcome.wav
+<p>通过中转站直接调用，可能产生费用。先核对模型权限，将 VOICE 替换为该模型支持的音色编号。仅当服务支持默认音色时才可省略音色。</p>
+<pre><code>sov-cli relay speech --text "欢迎使用" --voice VOICE -o welcome.wav
 sov-cli relay transcribe --file welcome.wav -o welcome.txt
 sov-cli relay search "杭州天气" --count 3</code></pre>
 <p>升级提醒：创建智能体默认使用 default-chat 并允许按需执行沙箱代码。禁止执行代码时请加 <code>--sandbox=false</code>。已有智能体保持原设置。</p>
