@@ -1,9 +1,9 @@
 ﻿$ErrorActionPreference = 'Stop'
-$version = 'v1.7.0'
+$version = 'v1.8.1'
 $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 switch ($arch) {
-    'X64' { $name = 'sov-cli-windows-amd64.exe'; $expected = '83d2e98618bf5343b8a7fd6bc1b6cb4dbf1ac3c5ff65a036947aea6232e810f1' }
-    'Arm64' { $name = 'sov-cli-windows-arm64.exe'; $expected = '5aabe2af56bd68fa34205ad1f9e5c8ed86e126a662f6eefaad7b237eb41fd80a' }
+    'X64' { $name = 'sov-cli-windows-amd64.exe'; $expected = 'fd97f3784a9c1680e6f1d5a460ac4717b283779baa3d10b5fe06037c9a31666a' }
+    'Arm64' { $name = 'sov-cli-windows-arm64.exe'; $expected = 'f6ce3a78e41859d4c5657d2ed619ea158539b7327f7ffd133839e101cb2c3574' }
     default { throw '暂不支持该架构' }
 }
 $dir = Join-Path $env:LOCALAPPDATA 'sov-cli'

@@ -64,6 +64,10 @@ sov-cli doctor
 sov-cli docs enterprise
 sov-cli relay models --json
 sov-cli node agent list --json</pre>
+<h3>v1.8.1 员工、应用与业务归因</h3>
+<p>提交节点任务、创建定时计划或直连受信模型网关时，自动附带当前员工编号和应用编号。应用默认为 <code>sov-cli</code>，可用 <code>--app-id</code> 指定实际来源，用 <code>--business-id</code> 标记项目或订单。</p>
+<p>升级前请确认节点已支持新的应用来源（Node v0.9.10 或兼容版本）。从 v1.6.0 以前升级时，请检查任务恢复脚本是否传入 <code>--version</code>。</p>
+<p><a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/tag/v1.8.1">查看 v1.8.1 升级说明</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/blob/main/usage-attribution-upgrade.md">调用归因指南</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/download/v1.8.1/sovereign-managed-agents-skill.zip">下载 v1.8.1 开发 Skill</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/download/v1.8.1/sovereign-managed-agents-skill.zip.sig">下载签名</a></p>
 <h3>v1.7.0 音乐生成与定时计划核对</h3>
 <p>新增 <code>relay music</code>，按指定时长生成 MP3 音乐。默认使用 <code>default-music</code>，支持 3 秒至 10 分钟，按请求时长计费。先确认目标服务已开放音乐生成并核对模型权限。下列命令仅升级工具、查看帮助和查询目录，不生成音乐。</p>
 <pre><code>sov-cli update

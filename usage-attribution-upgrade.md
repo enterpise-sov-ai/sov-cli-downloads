@@ -1,6 +1,6 @@
 # sov-cli 调用归因升级说明
 
-**发布预告。** 本文说明支持调用归因的版本如何升级。请以[正式发行说明](https://github.com/enterpise-sov-ai/sov-cli-downloads/releases)和已安装命令的帮助为准。本文不代表新版本已发布。
+自 [v1.8.1](https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/tag/v1.8.1) 起支持员工、应用及业务归因。
 
 ## 是否需要升级
 
