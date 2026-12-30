@@ -1,0 +1,31 @@
+# sov-cli 调用归因升级说明
+
+**发布预告。** 本文说明支持调用归因的版本如何升级。请以[正式发行说明](https://github.com/enterpise-sov-ai/sov-cli-downloads/releases)和已安装命令的帮助为准。本文不代表新版本已发布。
+
+## 是否需要升级
+
+- 仅使用原有模型命令且不需要标记业务来源，可以继续使用原参数。
+- 希望将模型请求或节点任务归到应用、项目或订单时，请升级到明确支持此功能的 CLI，确认目标服务也已支持。
+- 自建系统如果读取企业用量接口，需要单独适配企业的新用量契约。升级 CLI 不会自动修改自建系统。
+
+## 安装和检查
+
+首次安装请按[下载说明](README.md)选择系统与架构，并核验发行签名。已有安装先检查稳定版本，确认发行说明包含新功能后再更新。
+
+```sh
+sov-cli update --check
+sov-cli update
+sov-cli node run create --help
+sov-cli node schedule create --help
+sov-cli relay chat --help
+```
+
+核对帮助中出现 `--app-id` 和 `--business-id`，已安装的官方开发 Skill 也应随版本更新。查看帮助不提交模型调用。
+
+## 如何选择标识
+
+`node run create`、`node chat` 和 `node schedule create` 可向支持归因的节点提交标签。直连模型时，只向 `https://api.aiwiseflow.com` 提交标签。能否在用量报表看到结果还取决于服务端的采集配置。
+
+应用参数填写应用标识，业务参数填写项目、活动或订单标识。例如同一活动可使用 `--app-id marketing --business-id campaign-42`。两项都可省略，每项最多 1024 字节，标识不授予权限。重试时沿用原始请求号和标识。不要填入姓名、手机号、密钥或登录令牌。创建智能体模板时沿用原有来源要求。
+
+如果帮助中没有新参数，先核对当前版本和安装位置。若升级失败，按发行页选择已核验的上一版本并恢复匹配的开发 Skill。任务结果不明时先查询原任务，避免重复计费。

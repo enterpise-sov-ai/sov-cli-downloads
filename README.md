@@ -21,3 +21,7 @@ openssl dgst -sha256 -verify release-public.pem -signature sov-cli-linux-amd64.s
 ```
 
 核对指纹并确认输出 `Verified OK` 后再运行程序。
+
+## 调用归因
+
+支持归因的版本可通过 `--app-id` 和 `--business-id` 指定应用及业务对象。参数范围、升级检查见[调用归因说明](usage-attribution-upgrade.md)。
