@@ -1,6 +1,6 @@
 # sov-cli 调用归因升级说明
 
-[v1.8.2](https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/tag/v1.8.2) 停止发送 v1.8.1 引入的 `X-Member-Id`。员工归属由网关根据密钥登记信息确定。企业共享密钥的用量归企业，未核实的记录保留待核对状态。
+[v1.8.3](https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/tag/v1.8.3) 支持在模型预检暂停后复检原任务，保留仍有效的授权期限。
 
 ## 是否需要升级
 
@@ -24,7 +24,7 @@ sov-cli relay chat --help
 
 ## 如何选择标识
 
-`node run create`、`node chat` 和 `node schedule create` 向企业节点发送应用编号 `X-App-Id`，可选传业务编号 `X-Business-Id`。直连模型时，仅向 `https://api.aiwiseflow.com` 发送这些标签。应用默认是 `sov-cli`，显式 `--app-id` 优先。CLI 不提供覆盖员工编号的参数。报表归属以服务端核验为准。能否在用量报表看到结果还取决于服务端的采集配置。
+`node run create`、`node chat` 和 `node schedule create` 向企业节点发送应用编号 `X-App-Id`，可选传业务编号 `X-Business-Id`。直连模型时，仅向 `https://api.aiwiseflow.com` 发送这些标签。应用默认是 `sov-cli`，显式 `--app-id` 优先。能否在用量报表看到结果还取决于服务端的采集配置。
 
 应用参数填写应用标识，业务参数填写项目、活动或订单标识。例如同一活动可使用 `--app-id marketing --business-id campaign-42`。两项都可省略，每项最多 1024 字节，标识不授予权限。重试时沿用原始请求号和标识。不要填入姓名、手机号、密钥或登录令牌。创建智能体模板时沿用原有来源要求。
 

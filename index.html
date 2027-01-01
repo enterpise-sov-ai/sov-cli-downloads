@@ -64,10 +64,10 @@ sov-cli doctor
 sov-cli docs enterprise
 sov-cli relay models --json
 sov-cli node agent list --json</pre>
-<h3>v1.8.2 员工归属按密钥确定</h3>
-<p>提交节点任务、创建定时计划或直连受信模型网关时，不再发送员工编号。网关按密钥登记信息确定员工归属。应用默认为 <code>sov-cli</code>，可用 <code>--app-id</code> 指定实际来源，用 <code>--business-id</code> 标记项目或订单。</p>
-<p>升级前请确认节点已支持新的应用来源（Node v0.9.10 或兼容版本）。从 v1.6.0 以前升级时，请检查任务恢复脚本是否传入 <code>--version</code>。</p>
-<p><a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/tag/v1.8.2">查看 v1.8.2 升级说明</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/blob/main/usage-attribution-upgrade.md">调用归因指南</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/download/v1.8.2/sovereign-managed-agents-skill.zip">下载 v1.8.2 开发 Skill</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/download/v1.8.2/sovereign-managed-agents-skill.zip.sig">下载签名</a></p>
+<h3>v1.8.3 恢复预检暂停的任务</h3>
+<p>使用 Node v0.9.12 及以上版本时建议升级。先用 <code>sov-cli node run get RUN_ID</code> 查看原因和处理建议。节点允许恢复时，确认任务和事件序号，再执行 <code>sov-cli node run resume RUN_ID --version VERSION</code>。模型预检暂停且授权仍有效时，CLI 只复检原任务，保留授权期限。</p>
+<p>如收到 HTTP 409，请重新查看并确认任务。Node v0.9.13 可进一步区分凭证版本、账户绑定、限流和超时等问题。</p>
+<p><a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/tag/v1.8.3">查看 v1.8.3 升级说明</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/blob/main/usage-attribution-upgrade.md">调用归因指南</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/download/v1.8.3/sovereign-managed-agents-skill.zip">下载 v1.8.3 开发 Skill</a> · <a href="https://github.com/enterpise-sov-ai/sov-cli-downloads/releases/download/v1.8.3/sovereign-managed-agents-skill.zip.sig">下载签名</a></p>
 <h3>v1.7.0 音乐生成与定时计划核对</h3>
 <p>新增 <code>relay music</code>，按指定时长生成 MP3 音乐。默认使用 <code>default-music</code>，支持 3 秒至 10 分钟，按请求时长计费。先确认目标服务已开放音乐生成并核对模型权限。下列命令仅升级工具、查看帮助和查询目录，不生成音乐。</p>
 <pre><code>sov-cli update
